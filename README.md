@@ -1,0 +1,28 @@
+# Hi, I'm Vijaya Durga Masini
+
+**AI & Data Engineer | Enterprise Data Systems | Applied Generative AI**
+
+I'm an engineer with approximately seven years of IT experience, including enterprise ETL and data warehousing, and a master's degree in Information Systems from the University of Memphis (GPA: 3.74/4.0).
+
+I'm focused on building reliable AI-assisted systems that connect language models with enterprise data, APIs, and business workflows.
+
+### What I work on
+
+- **Applied AI:** retrieval-augmented generation, evidence-grounded question answering, agentic workflows, and natural-language-to-SQL.
+- **Data engineering:** ETL pipelines, SQL, data integration, data quality, and enterprise data warehousing.
+- **Backend engineering:** Python services, FastAPI, asynchronous workflows, databases, automated testing, and reproducible development environments.
+
+### Portfolio
+
+I'm building a public portfolio of original, runnable projects with architecture diagrams, tests, reproducible evaluations, and clearly documented limitations. Each uses public or synthetic data; confidential workplace and assessment materials remain private.
+
+| Featured project | Engineering focus |
+| --- | --- |
+| [Enterprise RAG Platform](https://github.com/MyGitmyth/enterprise-rag-platform) | Citation-first document intelligence, retrieval, FastAPI, automated tests and evaluation. Local MVP; live model validation is in progress. |
+
+### Education and experience
+
+- MS in Information Systems — University of Memphis
+- Enterprise IT, data integration, and ETL experience at IBM and Kyndryl
+
+**Interests:** AI Engineering · Applied AI · Forward Deployed Engineering · Data Engineering
