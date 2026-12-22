@@ -14,17 +14,23 @@ I'm focused on building reliable AI-assisted systems that connect language model
 
 ### Portfolio
 
-My public portfolio includes five runnable projects with interactive local browser demos, captured screenshots, architecture diagrams, automated tests, reproducible evaluations, and documented limitations. Each uses public or synthetic data; confidential workplace and assessment materials remain private.
+**[Explore the live interactive portfolio →](https://mygitmyth.github.io/MyGitmyth/)** — run the original Python engines in your browser, with synthetic data and no API key required.
 
-| Featured project | Engineering focus | Demo screenshot |
+My public portfolio includes five runnable projects with interactive browser demos, captured screenshots, architecture diagrams, automated tests, reproducible evaluations, and documented limitations. Each uses public or synthetic data; confidential workplace and assessment materials remain private.
+
+| Featured project | Engineering focus | Live demo / screenshot |
 | --- | --- | --- |
-| [Enterprise RAG Platform](https://github.com/MyGitmyth/enterprise-rag-platform) | Citation-first document intelligence with BM25 retrieval, incremental SQLite indexing, FastAPI browser demo, and reproducible evaluation. | [Preview](https://github.com/MyGitmyth/enterprise-rag-platform/blob/main/docs/demo.png) |
-| [Agentic Enterprise Assistant](https://github.com/MyGitmyth/agentic-enterprise-assistant) | Stateful tool routing, approval gates, SQLite audit trails, and optional local LLM planning. | [Preview](https://github.com/MyGitmyth/agentic-enterprise-assistant/blob/main/docs/demo.png) |
-| [Conversational Data Analyst](https://github.com/MyGitmyth/conversational-data-analyst) | Natural-language analytics, validated query plans, parameterized read-only SQL, and FastAPI. | [Preview](https://github.com/MyGitmyth/conversational-data-analyst/blob/main/docs/demo.png) |
-| [Real-Time Financial Lakehouse](https://github.com/MyGitmyth/realtime-financial-lakehouse) | Local micro-batch medallion-pattern pipeline with deduplication, late data, quarantine, and reconciliation. | [Preview](https://github.com/MyGitmyth/realtime-financial-lakehouse/blob/main/docs/demo.png) |
-| [LLM Eval & Observability](https://github.com/MyGitmyth/llm-eval-observability) | Evidence-grounded evaluation, abstention and citation metrics, latency traces, and regression gates. | [Preview](https://github.com/MyGitmyth/llm-eval-observability/blob/main/docs/demo.png) |
+| [Enterprise RAG Platform](https://github.com/MyGitmyth/enterprise-rag-platform) | Citation-first retrieval, incremental SQLite indexing, optional Qdrant hybrid search and Ollama evidence selection. | [Try live](https://mygitmyth.github.io/MyGitmyth/demos/rag/) · [Preview](https://github.com/MyGitmyth/enterprise-rag-platform/blob/main/docs/demo.png) |
+| [Agentic Enterprise Assistant](https://github.com/MyGitmyth/agentic-enterprise-assistant) | LangGraph conditional orchestration, confirmation and manager approval gates, SQLite audit and idempotency. | [Try live](https://mygitmyth.github.io/MyGitmyth/demos/agent/) · [Preview](https://github.com/MyGitmyth/agentic-enterprise-assistant/blob/main/docs/demo.png) |
+| [Conversational Data Analyst](https://github.com/MyGitmyth/conversational-data-analyst) | Validated semantic plans, read-only SQL, independent DuckDB parity check, local LLM planning. | [Try live](https://mygitmyth.github.io/MyGitmyth/demos/sql/) · [Preview](https://github.com/MyGitmyth/conversational-data-analyst/blob/main/docs/demo.png) |
+| [Real-Time Financial Lakehouse](https://github.com/MyGitmyth/realtime-financial-lakehouse) | Kafka ingestion, idempotent micro-batches, late data, quarantine, and independent Spark reconciliation. | [Try live](https://mygitmyth.github.io/MyGitmyth/demos/lakehouse/) · [Preview](https://github.com/MyGitmyth/realtime-financial-lakehouse/blob/main/docs/demo.png) |
+| [LLM Eval & Observability](https://github.com/MyGitmyth/llm-eval-observability) | Versioned evaluation, 50-case holdout, abstention and citation metrics, latency traces, and regression gates. | [Try live](https://mygitmyth.github.io/MyGitmyth/demos/eval/) · [Preview](https://github.com/MyGitmyth/llm-eval-observability/blob/main/docs/demo.png) |
 
 [Cross-project RAG API integration and measured local LLM evaluation](https://github.com/MyGitmyth/llm-eval-observability#cross-project-integration) — includes real model outcomes and failure analysis.
+
+[Technical walkthrough and trade-offs](INTERVIEW_GUIDE.md) · [Deployment verification](https://github.com/MyGitmyth/MyGitmyth/actions/workflows/pages.yml)
+
+The hosted demos use deterministic local Python logic; optional LLM, LangGraph, Qdrant, DuckDB and Kafka/Spark integrations are in the source repositories and their dedicated CI jobs.
 
 ### Education and experience
 
