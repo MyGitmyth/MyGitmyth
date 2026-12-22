@@ -5,13 +5,16 @@ BASE = sys.argv[1] if len(sys.argv)>1 else "http://127.0.0.1:8765/"
 with sync_playwright() as p:
     browser=p.chromium.launch()
     for project in ("rag","agent","sql","lakehouse","eval"):
-        page=browser.new_page()
+        page=browser.new_page(locale="en-US")
+        page.on("console",lambda message: print(message.type,message.text,flush=True) if message.type=="error" else None)
+        page.on("pageerror",lambda error:print("PAGE ERROR",error,flush=True))
         page.goto(BASE+"demos/"+project+"/",wait_until="domcontentloaded")
         expect(page.locator("#browser-runtime")).to_contain_text("Python running",timeout=120000)
         if project=="rag":
             page.locator('[data-question]').first.click()
             page.locator("#ask").click()
-            expect(page.locator("#documents")).to_contain_text("leave",ignore_case=True,timeout=30000)
+            expect(page.locator("#result-status")).to_contain_text("Evidence found",timeout=30000)
+            expect(page.locator("#citations")).to_contain_text("leave",ignore_case=True,timeout=30000)
         elif project=="agent":
             page.locator("#ask").click()
             expect(page.locator("#confirmbox")).to_be_visible(timeout=30000)

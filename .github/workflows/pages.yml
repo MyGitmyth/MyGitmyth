@@ -2,10 +2,11 @@ name: Verify and deploy interactive portfolio
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'tests/**', '.github/workflows/pages.yml']
+    paths: ['site/**', 'tests/**', 'vendor_runtime.py', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
+  pages: read
 concurrency:
   group: pages
   cancel-in-progress: true
@@ -22,6 +23,12 @@ jobs:
       - run: |
           pip install playwright
           python -m playwright install --with-deps chromium
+      - name: Vendor pinned Python runtime from upstream release
+        run: |
+          curl -fL --retry 3 https://github.com/pyodide/pyodide/releases/download/0.27.7/pyodide-0.27.7.tar.bz2 -o /tmp/pyodide.tar.bz2
+          mkdir -p /tmp/pyodide-release
+          tar -xjf /tmp/pyodide.tar.bz2 -C /tmp/pyodide-release
+          python vendor_runtime.py /tmp/pyodide-release/pyodide
       - run: |
           python -m http.server 8765 --directory site > /tmp/site.log 2>&1 &
           python tests/smoke_pages.py

@@ -1,5 +1,5 @@
 "use strict";
-const runtimeURL = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
+const runtimeURL = new URL("runtime/",self.location.href).href;
 const ready = (async () => {
   importScripts(runtimeURL + "pyodide.js");
   const py = await loadPyodide({indexURL:runtimeURL});
