@@ -19,6 +19,10 @@ I'm building a public portfolio of original, runnable projects with architecture
 | Featured project | Engineering focus |
 | --- | --- |
 | [Enterprise RAG Platform](https://github.com/MyGitmyth/enterprise-rag-platform) | Citation-first document intelligence with BM25 retrieval, incremental SQLite indexing, FastAPI browser demo, and reproducible evaluation. Live Ollama validation is in progress. |
+| [Agentic Enterprise Assistant](https://github.com/MyGitmyth/agentic-enterprise-assistant) | Stateful tool routing, approval gates, SQLite audit trails, and optional local LLM planning. |
+| [Conversational Data Analyst](https://github.com/MyGitmyth/conversational-data-analyst) | Natural-language analytics, validated query plans, parameterized read-only SQL, and FastAPI. |
+| [Real-Time Financial Lakehouse](https://github.com/MyGitmyth/realtime-financial-lakehouse) | Local micro-batch medallion-pattern pipeline with deduplication, late data, quarantine, and reconciliation. |
+| [LLM Eval & Observability](https://github.com/MyGitmyth/llm-eval-observability) | Evidence-grounded evaluation, abstention and citation metrics, latency traces, and regression gates. |
 
 ### Education and experience
 
