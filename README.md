@@ -1,4 +1,4 @@
-# Hi, I'm Vijaya Durga Masini
+# Hi, I'm Vijaya M
 
 **AI & Data Engineer | Enterprise Data Systems | Applied Generative AI**
 
