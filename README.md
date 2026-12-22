@@ -18,7 +18,7 @@ I'm building a public portfolio of original, runnable projects with architecture
 
 | Featured project | Engineering focus |
 | --- | --- |
-| [Enterprise RAG Platform](https://github.com/MyGitmyth/enterprise-rag-platform) | Citation-first document intelligence, retrieval, FastAPI, automated tests and evaluation. Local MVP; live model validation is in progress. |
+| [Enterprise RAG Platform](https://github.com/MyGitmyth/enterprise-rag-platform) | Citation-first document intelligence with BM25 retrieval, incremental SQLite indexing, FastAPI browser demo, and reproducible evaluation. Live Ollama validation is in progress. |
 
 ### Education and experience
 
