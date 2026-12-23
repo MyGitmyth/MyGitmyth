@@ -31,7 +31,7 @@ My public portfolio includes six runnable projects with interactive browser demo
 
 **Verified cross-project engineering:** [Gateway CI](https://github.com/MyGitmyth/smart-llm-gateway/actions/runs/51247978540) admitted 5/30 concurrent Redis requests and reached real Ollama after two injected failures. [Shared gateway + RAG + HR CI](https://github.com/MyGitmyth/enterprise-rag-platform/actions/runs/51249194111) returned an exact policy citation and two independent HR advisory responses across three real model calls. These are reproducible prototype tests, not production performance claims. [RAG challenge comparison](https://github.com/MyGitmyth/enterprise-rag-platform/blob/main/evaluation/retriever_comparison.json) transparently records the remaining quality limitations.
 
-[Technical walkthrough and trade-offs](INTERVIEW_GUIDE.md) · [Deployment verification](https://github.com/MyGitmyth/MyGitmyth/actions/workflows/pages.yml)
+[Deployment verification](https://github.com/MyGitmyth/MyGitmyth/actions/workflows/pages.yml)
 
 The hosted demos use deterministic local Python logic; optional LLM, LangGraph, Qdrant, DuckDB and Kafka/Spark integrations are in the source repositories and their dedicated CI jobs.
 
