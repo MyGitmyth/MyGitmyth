@@ -15,6 +15,10 @@ class RuntimeTest(unittest.TestCase):
         r=json.loads(self.runtime.dispatch_json(json.dumps(dict(project=project,path=path,method="POST" if body is not None else "GET",body=body))))
         self.assertEqual(r["status"],200,r)
         return r["body"]
+    def test_gateway(self):
+        r=self.call("gateway","/demo",{"scenario":"provider_outage","prompt":"hello"})
+        self.assertEqual(r["requests"][0]["provider"],"demo-backup")
+        self.assertEqual(len(r["requests"][0]["attempts"]),3)
     def test_rag(self):
         self.assertEqual(self.call("rag","/health")["documents"],6)
         r=self.call("rag","/ask",{"question":"How many annual paid leave days accrue?"})

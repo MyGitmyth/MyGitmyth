@@ -35,6 +35,9 @@ def route(project, path, method, body):
         if project == "eval": health["cases"] = len(load_cases(BASE / "llm_eval/demo_cases.json"))
         if project == "lakehouse": health.update(storage="SQLite",mode="synthetic micro-batch")
         return health
+    if project == "gateway" and path == "/demo" and method == "POST":
+        from llm_gateway.scenarios import scenario
+        return scenario(body["scenario"],body["prompt"])
     if project == "rag":
         if rag is None: refresh()
         if path == "/documents": return {"documents":rag[2],"last_refresh":rag[1]}
