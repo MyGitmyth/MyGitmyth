@@ -4,7 +4,7 @@ import sys
 BASE = sys.argv[1] if len(sys.argv)>1 else "http://127.0.0.1:8765/"
 with sync_playwright() as p:
     browser=p.chromium.launch()
-    for project in ("gateway","rag","agent","sql","lakehouse","eval"):
+    for project in ("gateway","rag","agent","collaboration","sql","lakehouse","eval"):
         page=browser.new_page(locale="en-US")
         page.on("console",lambda message: print(message.type,message.text,flush=True) if message.type=="error" else None)
         page.on("pageerror",lambda error:print("PAGE ERROR",error,flush=True))
@@ -28,6 +28,18 @@ with sync_playwright() as p:
             page.locator("#confirm").click()
             expect(page.locator("#approve")).to_be_enabled(timeout=30000)
             page.locator("#approve").click()
+        elif project=="collaboration":
+            page.locator("#start").click()
+            expect(page.locator("#summary")).to_contain_text("policy",timeout=30000)
+            for phase in ("balance","review","confirmation"):
+                page.locator("#next").click()
+                expect(page.locator("#summary")).to_contain_text(phase,timeout=30000)
+            page.locator("#resume").click()
+            expect(page.locator("#confirm")).to_be_enabled(timeout=30000)
+            page.locator("#confirm").click()
+            expect(page.locator("#summary")).to_contain_text("submitted",timeout=30000)
+            page.locator("#manager").click()
+            expect(page.locator("#summary")).to_contain_text("approved",timeout=30000)
         elif project=="sql":
             page.locator("#ask").click()
             expect(page.locator("#sql")).to_contain_text("SELECT",timeout=30000)

@@ -26,6 +26,17 @@ class RuntimeTest(unittest.TestCase):
     def test_agent(self):
         r=self.call("agent","/ask",{"actor":"employee-1","message":"What is my leave balance?"})
         self.assertTrue(r["trace"],r)
+    def test_collaboration(self):
+        actor="employee-1"
+        r=self.call("agent","/collaborations",{"actor":actor,"message":"Request leave 2027-01-25 to 2027-01-27"})
+        path="/collaborations/"+r["task_id"]+"/advance"
+        for phase in ("balance","review","confirmation"):
+            self.assertEqual(self.call("agent",path,{"actor":actor})["phase"],phase)
+        r=self.call("agent",path,{"actor":actor,"confirm":True})
+        self.assertEqual(r["result"]["status"],"pending_approval")
+    def test_rerank(self):
+        r=self.call("rag","/ask",{"question":"How many annual paid leave days accrue?","rerank":True})
+        self.assertTrue(r["citations"])
     def test_sql(self):
         r=self.call("sql","/ask",{"question":"Show revenue by region"})
         self.assertTrue(r["rows"],r)

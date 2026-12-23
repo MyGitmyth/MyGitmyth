@@ -16,12 +16,13 @@ I'm focused on building reliable AI-assisted systems that connect language model
 
 **[Explore the live interactive portfolio →](https://mygitmyth.github.io/MyGitmyth/)** — run the original Python engines in your browser, with synthetic data and no API key required.
 
-My public portfolio includes five runnable projects with interactive browser demos, captured screenshots, architecture diagrams, automated tests, reproducible evaluations, and documented limitations. Each uses public or synthetic data; confidential workplace and assessment materials remain private.
+My public portfolio includes six runnable projects with interactive browser demos, captured screenshots, architecture diagrams, automated tests, reproducible evaluations, and documented limitations. Each uses public or synthetic data; confidential workplace and assessment materials remain private.
 
 | Featured project | Engineering focus | Live demo / screenshot |
 | --- | --- | --- |
-| [Enterprise RAG Platform](https://github.com/MyGitmyth/enterprise-rag-platform) | Citation-first retrieval, incremental SQLite indexing, optional Qdrant hybrid search and Ollama evidence selection. | [Try live](https://mygitmyth.github.io/MyGitmyth/demos/rag/) · [Preview](https://github.com/MyGitmyth/enterprise-rag-platform/blob/main/docs/demo.png) |
-| [Agentic Enterprise Assistant](https://github.com/MyGitmyth/agentic-enterprise-assistant) | LangGraph conditional orchestration, confirmation and manager approval gates, SQLite audit and idempotency. | [Try live](https://mygitmyth.github.io/MyGitmyth/demos/agent/) · [Preview](https://github.com/MyGitmyth/agentic-enterprise-assistant/blob/main/docs/demo.png) |
+| [Smart LLM Gateway](https://github.com/MyGitmyth/smart-llm-gateway) | Per-team quotas, Redis atomic rate limits, retries, provider failover, circuit breaking, real Ollama and OpenTelemetry. | [Try live](https://mygitmyth.github.io/MyGitmyth/demos/gateway/) · [Verified CI / screenshot](https://github.com/MyGitmyth/smart-llm-gateway/actions/runs/51247978540) |
+| [Enterprise RAG Platform](https://github.com/MyGitmyth/enterprise-rag-platform) | Structure-aware parsing, citation-first retrieval, incremental SQLite indexing, Qdrant hybrid retrieval, optional reranking and gateway evidence selection. | [Try live](https://mygitmyth.github.io/MyGitmyth/demos/rag/) · [Preview](https://github.com/MyGitmyth/enterprise-rag-platform/blob/main/docs/demo.png) |
+| [Agentic Enterprise Assistant](https://github.com/MyGitmyth/agentic-enterprise-assistant) | Durable specialist checkpoints, independent review, optional gateway model advice, human confirmation, manager approval and LangGraph routing. | [Try live](https://mygitmyth.github.io/MyGitmyth/demos/agent/) · [Collaboration lab](https://mygitmyth.github.io/MyGitmyth/demos/collaboration/) · [Preview](https://github.com/MyGitmyth/agentic-enterprise-assistant/blob/main/docs/demo.png) |
 | [Conversational Data Analyst](https://github.com/MyGitmyth/conversational-data-analyst) | Validated semantic plans, read-only SQL, independent DuckDB parity check, local LLM planning. | [Try live](https://mygitmyth.github.io/MyGitmyth/demos/sql/) · [Preview](https://github.com/MyGitmyth/conversational-data-analyst/blob/main/docs/demo.png) |
 | [Real-Time Financial Lakehouse](https://github.com/MyGitmyth/realtime-financial-lakehouse) | Kafka ingestion, idempotent micro-batches, late data, quarantine, and independent Spark reconciliation. | [Try live](https://mygitmyth.github.io/MyGitmyth/demos/lakehouse/) · [Preview](https://github.com/MyGitmyth/realtime-financial-lakehouse/blob/main/docs/demo.png) |
 | [LLM Eval & Observability](https://github.com/MyGitmyth/llm-eval-observability) | Versioned evaluation, 50-case holdout, abstention and citation metrics, latency traces, and regression gates. | [Try live](https://mygitmyth.github.io/MyGitmyth/demos/eval/) · [Preview](https://github.com/MyGitmyth/llm-eval-observability/blob/main/docs/demo.png) |
@@ -38,3 +39,4 @@ The hosted demos use deterministic local Python logic; optional LLM, LangGraph, 
 - Enterprise IT, data integration, and ETL experience at IBM and Kyndryl
 
 **Interests:** AI Engineering · Applied AI · Forward Deployed Engineering · Data Engineering
+

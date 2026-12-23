@@ -7,6 +7,7 @@ from enterprise_rag.retrieval import Index
 from enterprise_rag.answer import answer_question
 from enterprise_rag.store import CorpusStore
 from agentic_assistant.workflow import Workflow
+from agentic_assistant.collaboration import Collaboration
 from data_analyst.analytics import seed, execute, plan_question, METRICS, DIMENSIONS, REGIONS, PRODUCTS
 from financial_lakehouse.pipeline import Pipeline, generate
 from llm_eval.harness import load_cases, evaluate, regression, FirstEvidence, LexicalEvidence
@@ -46,9 +47,21 @@ def route(project, path, method, body):
             if body.get("mode","extractive") != "extractive": raise ValueError("Hosted demo supports offline extraction only.")
             k = int(body.get("k",5))
             if not 1 <= k <= 20: raise ValueError("k must be 1–20")
-            return answer_question(body["question"],rag[0],k=k).to_dict()
+            index=rag[0]
+            if body.get("rerank"):
+                from enterprise_rag.rerank import RerankedIndex
+                index=RerankedIndex(index)
+            return answer_question(body["question"],index,k=k).to_dict()
     if project == "agent":
         w = Workflow(ROOT / "workflow.sqlite3")
+        c=Collaboration(ROOT / "workflow.sqlite3")
+        if path == "/collaborations" and method == "POST":
+            return c.create(body["actor"],body["message"])
+        parts=path.split("/")
+        if len(parts)>=3 and parts[1]=="collaborations":
+            if method=="GET" and len(parts)==3:return c.status(query["actor"][0],parts[2])
+            if method=="POST" and len(parts)==4 and parts[3]=="advance":
+                return c.advance(body["actor"],parts[2],confirm=body.get("confirm",False))
         if path == "/ask" and method == "POST":
             if body.pop("mode","rules") != "rules": raise ValueError("Hosted demo supports rules only.")
             return w.run(**body)
